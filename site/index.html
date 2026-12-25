@@ -11,56 +11,22 @@ nav,#items,#act{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#items bu
 </style></head><body><main><div id="stage"></div><div id="panel"><h1>着せ替え</h1><nav id="tabs"></nav><div id="items"></div>
 <div id="act"><button id="rnd">おまかせ</button><button id="rst">リセット</button><button id="save">画像を保存</button></div></div></main>
 <script>
-const L='stroke="#3a2230" stroke-width="2" stroke-linejoin="round"',SK='#ffe0cc';
-const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${L} ${x}/>`;
-const both=s=>s+`<g transform="matrix(-1 0 0 1 300 0)">${s}</g>`;
-const png=h=>`<image href="${h}" width="300" height="640"/>`;
-const eye=x=>`<ellipse cx="${x}" cy="114" rx="9" ry="12" fill="#6b3f35"/><circle cx="${x+3}" cy="109" r="3.5" fill="#fff"/><path d="M${x-12} 103q12-9 24 0" fill="none" ${L} stroke-width="4"/>`;
-const blush=both('<ellipse cx="122" cy="132" rx="9" ry="4" fill="#ff8f9c" opacity=".5"/>');
-const hairC='#4a2f36';
-const bangs=P('M100 110C95 35 205 35 200 110L188 82 180 96 170 74 154 92 148 70 132 94 124 76 112 98Z',hairC);
-const body=both(P('M122 182Q100 195 92 250L78 325q-5 18 8 18t12-18L117 250 126 215Z',SK)+P('M122 330Q120 430 132 510L130 595q-22 24 2 25t18-20L148 500 151 340Z',SK))
-+P('M138 150V176L112 190Q128 240 126 285Q112 320 118 350H182Q188 320 174 285Q172 240 188 190L162 176V150Z',SK)
-+P('M126 190L130 215Q150 228 170 215L174 190 172 285 178 312H122L128 285Z','#fff')+P('M122 310H178L186 370 154 372 150 345 146 372 114 370Z','#eee6e1');
+const M={"body":[0,0,300,640],"face0":[91,33,124,135],"face1":[91,33,116,139],"face2":[91,33,124,133],"hair0":[80,8,142,159],"hair1":[45,0,214,195],"hair2":[50,6,204,197],"top0":[81,170,116,114],"top1":[59,160,160,227],"top2":[77,170,124,142],"bot0":[67,248,144,128],"bot1":[70,244,138,110],"bot2":[65,248,148,112],"ears":[87,4,104,97],"glasses":[97,66,80,48],"ribbon":[172,46,42,27],"choker":[114,150,46,22],"shoe0a":[96,554,50,76],"shoe0b":[210,544,50,76],"shoe1a":[96,550,48,80],"shoe1b":[210,540,50,80],"shoe2a":[96,548,46,82],"shoe2b":[210,538,48,82],"body0":[0,0,300,640],"body1":[0,0,300,640],"body2":[0,0,300,640]};
+const A=n=>{const[x,y,w,h]=M[n];return`<image href="assets/${n}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>`};
+const B=i=>`<image href="assets/bg${i}.png" width="300" height="640" preserveAspectRatio="xMidYMid slice"/>`;
 const C={
-bg:['背景',{
-'桜の道':'<rect width="300" height="640" fill="#bfe3ff"/><path d="M0 520h300v120H0z" fill="#e9d6c3"/>'+both('<circle cx="10" cy="120" r="80" fill="#ffc1d6"/><circle cx="45" cy="220" r="45" fill="#ffd3e2"/><path d="M15 180h16v360H15z" fill="#8a5b55"/>'),
-'夕方の屋上':'<rect width="300" height="640" fill="#f59a7a"/><circle cx="230" cy="330" r="55" fill="#ffe08a"/><path d="M0 470h300v170H0z" fill="#8d6674"/><path d="M0 420h300M0 450h300M30 420v60M90 420v60M150 420v60M210 420v60M270 420v60" stroke="#4d3650" stroke-width="5"/>',
-'星空':'<rect width="300" height="640" fill="#25285c"/><path d="M30 80h4M80 200h4M250 60h4M220 190h4M50 330h4M270 300h4M160 30h4M20 450h4" stroke="#fff6b0" stroke-width="4" stroke-linecap="round"/><path d="M0 540l40-35 40 35v-60h50v80l60-50 50 40v-70h60v160H0z" fill="#111330"/>'}],
-hair:['髪',{
-'ボブ':[P('M98 90C90 30 210 30 202 90L212 178Q150 195 88 178Z',hairC),bangs],
-'ツインテール':[both(P('M108 75Q50 70 55 170Q65 250 35 310Q120 270 98 170L115 110Z',hairC))+P('M100 100C95 30 205 30 200 100Z',hairC),bangs+both('<circle cx="103" cy="78" r="9" fill="#d94b5c"/>')],
-'ロングウェーブ':[P('M100 85C95 25 205 25 200 85Q235 160 210 220Q245 290 205 340Q175 300 150 320Q125 300 95 340Q55 290 90 220Q65 160 100 85Z',hairC),bangs],
-'ポニーテール':[P('M170 60Q260 50 235 170Q225 240 260 290Q175 270 195 160Z',hairC)+P('M100 100C95 30 205 30 200 100L195 140H105Z',hairC),bangs]}],
-face:['表情',{
-'にっこり':eye(128)+eye(172)+blush+P('M138 137Q150 160 162 137Z','#d9566b'),
-'ウインク':eye(128)+'<path d="M160 115q12-12 24 0" fill="none" '+L+' stroke-width="4"/>'+blush+P('M136 139Q150 158 164 139Z','#fff'),
-'びっくり':eye(128)+eye(172)+blush+'<ellipse cx="150" cy="144" rx="6" ry="8" fill="#d9566b"/>'}],
-tops:['トップス',{
-'なし':'',
-'セーラー服':both(P('M123 182L96 200 90 235 116 242 126 215Z','#fff'))+P('M122 182H178L176 292H124Z','#fff')+P('M122 181L150 235 178 181 162 176 150 205 138 176Z','#2c3766')+P('M150 222L136 270 150 260 164 270Z','#d9404f'),
-'パーカー':both(P('M122 182Q95 195 86 260L74 322 100 328 126 235Z','#f6cfe0'))+P('M120 182Q150 215 180 182L190 325H110Z','#f6cfe0')+P('M128 275H172L180 310H120Z','#cfe3f7'),
-'フリルブラウス':both('<circle cx="112" cy="204" r="22" fill="#ffd9e1" '+L+'/>')+P('M122 182H178L174 285 184 305H116L126 285Z','#ffd9e1')+P('M150 188L132 180V198ZM150 188L168 180V198ZM148 188L142 225M152 188L158 225','#6b3f55')}],
-bottoms:['ボトムス',{
-'なし':'',
-'チェックスカート':P('M126 290H174L204 395Q150 412 96 395Z','#5b4660')+'<path d="M135 295L120 400M150 295V404M165 295L180 400M111 355H189M103 380H197" stroke="#d9b56c" stroke-width="2" fill="none"/>',
-'デニムショート':P('M124 290H176L188 370H153L150 340 147 370H112Z','#5f86b8'),
-'フリルスカート':P('M126 290H174L192 345H108Z','#c9b3bd')+P('M108 340H192L206 390Q190 405 178 392Q164 408 150 392Q136 408 122 392Q108 405 94 390Z','#dccad2')}],
-shoes:['くつ',{
-'はだし':'',
-'ローファー':both(P('M131 540H148V598H131Z','#fff')+P('M129 594H149Q154 628 116 620Q112 606 129 594Z','#6e3f33')),
-'スニーカー':both(P('M129 568H150L150 620H112Q108 600 129 592Z','#e8d9cc')+'<path d="M112 614H150M132 580l14 6" stroke="#fff" stroke-width="5"/>'),
-'ブーツ':both(P('M128 535H150L150 624H112Q106 598 130 588Z','#8b6a5c')+'<path d="M134 550h12M134 565h12M134 580h12" stroke="#f0ddc8" stroke-width="3"/>')}],
-acc:['アクセ',{
-'ねこみみ':both(P('M102 75L98 22 140 52Z','#2b2433')+P('M108 62L106 37 128 52Z','#ff9db0')),
-'めがね':'<g fill="#fff" fill-opacity=".15" stroke="#7a4a22" stroke-width="3"><circle cx="128" cy="115" r="18"/><circle cx="172" cy="115" r="18"/><path d="M146 113h8"/></g>',
-'リボン':P('M188 66L215 50V84ZM188 66L164 46 166 80Z','#ff8fb3'),
-'チョーカー':'<path d="M138 166q12 7 24 0" fill="none" stroke="#2b2433" stroke-width="6"/><circle cx="150" cy="173" r="5" fill="#d9b56c"/>'}]};
+bg:['背景',{'桜の道':B(0),'夕方の屋上':B(1),'星空':B(2)}],
+hair:['髪',{'ボブ':A('hair0'),'ツインテール':A('hair1'),'ロングウェーブ':A('hair2')}],
+face:['表情',{'にっこり':A('face0'),'ウインク':A('face1'),'びっくり':A('face2')}],
+tops:['トップス',{'なし':'','セーラー服':A('top0'),'パーカー':A('top1'),'フリルブラウス':A('top2')}],
+bottoms:['ボトムス',{'なし':'','チェックスカート':A('bot0'),'デニムショート':A('bot1'),'フリルスカート':A('bot2')}],
+shoes:['くつ',{'はだし':'','ローファー':A('shoe0a')+A('shoe0b'),'スニーカー':A('shoe1a')+A('shoe1b'),'ブーツ':A('shoe2a')+A('shoe2b')}],
+acc:['アクセ',{'ねこみみ':A('ears'),'めがね':A('glasses'),'リボン':A('ribbon'),'チョーカー':A('choker')}]};
 const def=()=>({bg:'桜の道',hair:'ボブ',face:'にっこり',tops:'なし',bottoms:'なし',shoes:'はだし',acc:[]});
 let s=def(),tab='hair';try{const v=JSON.parse(localStorage.kisekae);if(Object.keys(s).every(k=>[].concat(v[k]).every(n=>n in C[k][1])))s=v}catch{}
 const $=id=>document.getElementById(id),get=k=>C[k][1][s[k]];
-function draw(){const h=get('hair');
-$('stage').innerHTML=`<svg class="doll" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" width="600" height="1280" role="img" aria-label="着せ替え人形">${get('bg')}${h[0]}${body}${get('shoes')}${get('bottoms')}${get('tops')}<ellipse cx="150" cy="108" rx="47" ry="52" fill="${SK}" ${L}/>${get('face')}${h[1]}${s.acc.map(a=>C.acc[1][a]).join('')}</svg>`;
+function draw(){
+$('stage').innerHTML=`<svg class="doll" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" width="600" height="1280" role="img" aria-label="着せ替え人形">${get('bg')}<path d="M128 130V150Q120 160 96 166H190Q165 160 157 150V130Z" fill="#fde0d2"/>${A('body'+['チェックスカート','デニムショート','フリルスカート'].indexOf(s.bottoms)).replace('body-1','body')}${get('shoes')}${get('bottoms')}${get('tops')}${get('face')}${get('hair')}${s.acc.map(a=>C.acc[1][a]).join('')}</svg>`;
 $('tabs').replaceChildren(...Object.keys(C).map(k=>btn(C[k][0],k==tab,()=>tab=k)));
 $('items').replaceChildren(...Object.keys(C[tab][1]).map(n=>btn(n,[].concat(s[tab]).includes(n),()=>{
 if(tab=='acc')s.acc=s.acc.includes(n)?s.acc.filter(a=>a!=n):[...s.acc,n];else s[tab]=n})));

@@ -4,5 +4,4 @@
 3. The Actions tab shows the deploy and the site URL.
 
 ## Using your own art
-Put transparent PNGs (600×1280, same pose) in `site/assets/`, then in `site/index.html`
-replace an item's SVG with `png('assets/your-file.png')`.
+Art layers are PNGs in `site/assets/`. Overwrite a file with a same-sized transparent PNG to replace it.
